@@ -1,6 +1,23 @@
 import type { NextConfig } from "next";
 
+/**
+ * Where the app lives now (docs/HOSTING.md). Vercel's production address,
+ * super-reader-wine.vercel.app, is retired: an old bookmark or home-screen
+ * icon pointing there is sent on, path and query kept.
+ */
+const MOVED_TO = "https://super-reader.cloud.run";
+
 const nextConfig: NextConfig = {
+  /**
+   * Only Vercel's production build redirects. Vercel previews still serve
+   * the branch under review, and the Cloud Run image never sets VERCEL_ENV.
+   * Temporary, not permanent: a browser would remember a permanent one for
+   * good, and the address may yet change again.
+   */
+  async redirects() {
+    if (process.env.VERCEL_ENV !== "production") return [];
+    return [{ source: "/:path*", destination: `${MOVED_TO}/:path*`, permanent: false }];
+  },
   /**
    * The container build (Dockerfile, for Google Cloud Run) asks for a
    * standalone server: only the files the app needs, in one folder, run with

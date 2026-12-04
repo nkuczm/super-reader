@@ -252,9 +252,12 @@ Vercel's servers. Cloud Run fetches from Google's addresses, and a
 publisher may treat those differently in either direction. Re-measure
 before trusting an old wall: `npm run coverage https://<address>`.
 
-## Later (from 3 Dec 2026)
+## The old Vercel address (from 4 Dec 2026)
 
-- Vercel unpauses and builds PR previews again, with its own variables.
-- The old address should send people to the new one. That is a redirect
-  on Vercel's production deployment only, to be added once the Cloud Run
-  address is known.
+Vercel's pause lifted on 4 December and it builds PR previews again, with
+its own variables. Its production deployment only redirects:
+`super-reader-wine.vercel.app/<anything>` answers 307 to
+`super-reader.cloud.run/<anything>` (`redirects()` in `next.config.ts`,
+when `VERCEL_ENV` is `production`). Previews and the Cloud Run image are
+unaffected. That deployment also has no `vercel.json`, so Vercel runs no
+cron: the sweep is Cloud Scheduler's alone.
